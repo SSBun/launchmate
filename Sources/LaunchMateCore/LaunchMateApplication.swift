@@ -223,6 +223,11 @@ public enum LaunchMateApplication {
 private struct LaunchMateCommand: ParsableCommand {
     static let configuration = CommandConfiguration(
         commandName: "launchmate",
+        abstract: "Create and manage user launchd timer and login tasks.",
+        discussion: """
+            LaunchMate manages LaunchAgents for the current user only.
+            Use timer commands for fixed-interval jobs and startup commands for login jobs.
+            """,
         version: launchMateVersion,
         subcommands: [
             TimerCommand.self,
@@ -237,32 +242,47 @@ private struct LaunchMateCommand: ParsableCommand {
 }
 
 private struct ListCommand: ParsableCommand {
-    static let configuration = CommandConfiguration(commandName: "list")
+    static let configuration = CommandConfiguration(
+        commandName: "list",
+        abstract: "List LaunchMate-managed tasks and their schedules."
+    )
 }
 
 private struct RunCommand: ParsableCommand {
-    static let configuration = CommandConfiguration(commandName: "run")
+    static let configuration = CommandConfiguration(
+        commandName: "run",
+        abstract: "Start a managed task immediately with launchctl kickstart."
+    )
 
     @Argument(help: "The managed task name.")
     var name: String
 }
 
 private struct DisableCommand: ParsableCommand {
-    static let configuration = CommandConfiguration(commandName: "disable")
+    static let configuration = CommandConfiguration(
+        commandName: "disable",
+        abstract: "Disable a managed task without removing its plist or manifest entry."
+    )
 
     @Argument(help: "The managed task name.")
     var name: String
 }
 
 private struct EnableCommand: ParsableCommand {
-    static let configuration = CommandConfiguration(commandName: "enable")
+    static let configuration = CommandConfiguration(
+        commandName: "enable",
+        abstract: "Re-enable a previously disabled managed task."
+    )
 
     @Argument(help: "The managed task name.")
     var name: String
 }
 
 private struct RemoveCommand: ParsableCommand {
-    static let configuration = CommandConfiguration(commandName: "remove")
+    static let configuration = CommandConfiguration(
+        commandName: "remove",
+        abstract: "Unload and delete a managed task after provenance checks pass."
+    )
 
     @Argument(help: "The managed task name.")
     var name: String
@@ -271,12 +291,19 @@ private struct RemoveCommand: ParsableCommand {
 private struct StartupCommand: ParsableCommand {
     static let configuration = CommandConfiguration(
         commandName: "startup",
+        abstract: "Manage tasks that run when their LaunchAgent loads, including at login.",
         subcommands: [StartupAddCommand.self]
     )
 }
 
 private struct StartupAddCommand: ParsableCommand {
-    static let configuration = CommandConfiguration(commandName: "add")
+    static let configuration = CommandConfiguration(
+        commandName: "add",
+        abstract: "Create and bootstrap a login task for the current user.",
+        discussion: """
+            The created LaunchAgent uses RunAtLoad, so the command can run immediately when added and again on future logins.
+            """
+    )
 
     @Argument(help: "A unique task name.")
     var name: String
@@ -329,12 +356,20 @@ private struct StartupAddCommand: ParsableCommand {
 private struct TimerCommand: ParsableCommand {
     static let configuration = CommandConfiguration(
         commandName: "timer",
+        abstract: "Manage tasks that run at a fixed interval.",
         subcommands: [TimerAddCommand.self]
     )
 }
 
 private struct TimerAddCommand: ParsableCommand {
-    static let configuration = CommandConfiguration(commandName: "add")
+    static let configuration = CommandConfiguration(
+        commandName: "add",
+        abstract: "Create and bootstrap a fixed-interval task for the current user.",
+        discussion: """
+            Intervals use the suffixes s, m, h, and d for seconds, minutes, hours, and days.
+            The task is registered as a LaunchAgent and starts on the configured interval after bootstrap.
+            """
+    )
 
     @Argument(help: "A unique task name.")
     var name: String

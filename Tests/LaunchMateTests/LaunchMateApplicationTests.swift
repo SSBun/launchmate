@@ -650,7 +650,10 @@ final class LaunchMateApplicationTests: XCTestCase {
 
         XCTAssertEqual(result.exitCode, 0)
         XCTAssertTrue(result.standardOutput.contains("USAGE: launchmate"))
-        XCTAssertTrue(result.standardOutput.contains("timer"))
+        XCTAssertTrue(
+            result.standardOutput.contains("Create and manage user launchd timer and login tasks.")
+        )
+        XCTAssertTrue(result.standardOutput.contains("List LaunchMate-managed tasks and their schedules."))
         XCTAssertEqual(result.standardError, "")
     }
 
@@ -700,6 +703,7 @@ final class LaunchMateApplicationTests: XCTestCase {
 
         XCTAssertEqual(result.exitCode, 0)
         XCTAssertTrue(result.standardOutput.contains("USAGE: launchmate timer"))
+        XCTAssertTrue(result.standardOutput.contains("Manage tasks that run at a fixed interval."))
         XCTAssertEqual(result.standardError, "")
     }
 
@@ -732,6 +736,7 @@ final class LaunchMateApplicationTests: XCTestCase {
 
         XCTAssertEqual(result.exitCode, 0)
         XCTAssertTrue(result.standardOutput.contains("USAGE: launchmate timer add"))
+        XCTAssertTrue(result.standardOutput.contains("Intervals use the suffixes s, m, h, and d"))
         XCTAssertEqual(result.standardError, "")
     }
 
@@ -744,6 +749,7 @@ final class LaunchMateApplicationTests: XCTestCase {
 
         XCTAssertEqual(result.exitCode, 0)
         XCTAssertTrue(result.standardOutput.contains("USAGE: launchmate startup add"))
+        XCTAssertTrue(result.standardOutput.contains("The created LaunchAgent uses RunAtLoad"))
         XCTAssertEqual(result.standardError, "")
     }
 
